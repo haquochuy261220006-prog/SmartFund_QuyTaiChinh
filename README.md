@@ -1,4 +1,4 @@
-<img width="864" height="1152" alt="Gemini_Generated_Image_93ab1c5d40da8c50 (1)" src="https://github.com/user-attachments/assets/7577487b-657c-43c5-930c-b8de4901accd" /><img width="1248" height="832" alt="Gemini_Generated_Image_93ab1c5d40da8c50" src="https://github.com/user-attachments/assets/7d9d1262-210d-483b-b59a-ea74af0af924" /># SmartFund
+# SmartFund
 
 Ứng dụng quản lý tài chính cá nhân theo mô hình **Quỹ / Hũ chi tiêu**, xây dựng bằng **React Native (Expo) + TypeScript** để chạy trên cả **iPhone (iOS)** và **Android** từ một bộ mã nguồn duy nhất.
 
@@ -13,9 +13,8 @@
 
 | Tổng quan quỹ & Bản đồ chi tiêu | Quản lý giao dịch & Trợ lý AI |
 | :---: | :---: |
-| ![SmartFund Preview 1](<img width="864" height="1152" alt="Gemini_Generated_Image_93ab1c5d40da8c50 (1)" src="https://github.com/user-attachments/assets/da074fbc-9243-4d69-ada1-de0b9b14f9b9" />
-) | ![SmartFund Preview 2](<img width="1248" height="832" alt="Gemini_Generated_Image_93ab1c5d40da8c50" src="https://github.com/user-attachments/assets/ee35d48e-2c81-4a4a-8d68-dd81be9769d0" />
-) |
+| ![SmartFund Preview 1](<img width="864" height="1152" alt="Gemini_Generated_Image_93ab1c5d40da8c50 (1)" src="https://github.com/user-attachments/assets/da074fbc-9243-4d69-ada1-de0b9b14f9b9" />) 
+| ![SmartFund Preview 2](<img width="1248" height="832" alt="Gemini_Generated_Image_93ab1c5d40da8c50" src="https://github.com/user-attachments/assets/ee35d48e-2c81-4a4a-8d68-dd81be9769d0" />) |
 
 ---
 
