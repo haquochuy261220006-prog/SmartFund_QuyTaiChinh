@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "SmartFund",
+    "slug": "smartfund-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "smartfund",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F4FAF7",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.smartfund.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "SmartFund sử dụng vị trí GPS để gắn điểm giao dịch lên Bản đồ chi tiêu và tự nhận diện quán quen (chỉ lưu cục bộ trên máy)."
+      }
+    },
+    "android": {
+      "package": "com.smartfund.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#059669"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "SmartFund cần quyền vị trí để gắn tọa độ giao dịch lên Bản đồ chi tiêu."
+        }
+      ]
+    ]
+  }
+}
