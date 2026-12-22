@@ -9,6 +9,14 @@
 
 ---
 
+## Giao diện ứng dụng
+
+| Tổng quan quỹ & Bản đồ chi tiêu | Quản lý giao dịch & Trợ lý AI |
+| :---: | :---: |
+| ![SmartFund Preview 1](docs/images/preview-1.png) | ![SmartFund Preview 2](docs/images/preview-2.png) |
+
+---
+
 ## Tính năng chính
 
 - **Quản lý Quỹ / Hũ chi tiêu:** Tạo, sửa hạn mức tháng, màu nhận diện và ngưỡng cảnh báo (%) cho từng nhóm (`Ăn uống`, `Đi lại & Xăng xe`, `Hóa đơn & Nhà ở`, `Mua sắm`...).
@@ -50,7 +58,7 @@ SmartFund-CrossPlatform/
 ├── app.json                         # Cấu hình Expo, scheme smartfund://, quyền GPS
 ├── assets/                          # Icon & tài nguyên giao diện
 ├── android-native-reference/        # Mã Kotlin tham chiếu lắng nghe thông báo Android
-├── docs/                            # Trang giới thiệu GitHub Pages (index.html)
+├── docs/                            # Trang giới thiệu GitHub Pages (index.html) & hình ảnh
 └── src/
     ├── components/                  # Modal Giả lập/Cài đặt, thẻ tiến độ quỹ
     ├── context/                     # State toàn cục, tự nhớ quán quen & Deep Link
@@ -139,4 +147,4 @@ eas build -p android --profile preview
 
 - Dữ liệu tài chính lưu cục bộ trong `AsyncStorage`; mã nguồn không chứa API Key hay thông tin cá nhân.
 - Phát hành theo giấy phép **MIT** — xem chi tiết trong file [LICENSE](LICENSE).
-- Tác giả: **[@HaQuocAnh01](https://github.com/HaQuocHuy01)**
+- Tác giả: **[@HaQuocAnh01](https://github.com/HaQuocAnh01)**
