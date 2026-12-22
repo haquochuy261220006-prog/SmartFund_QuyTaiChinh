@@ -1,50 +1,56 @@
-# SmartFund Cross-Platform (iOS & Android — React Native / Expo)
-
-Phiên bản đa nền tảng chạy trên **cả iPhone (iOS) và Android** từ cùng một bộ mã nguồn TypeScript. Bạn có thể lập trình và chạy thử trực tiếp trên **iPhone bằng máy tính Windows hoặc MacBook** mà không bắt buộc phải cài Xcode.
-
-## Tính năng đầy đủ có sẵn
-1. **Quản lý Quỹ / Hũ chi tiêu**: Tạo, sửa hạn mức, ngưỡng cảnh báo và theo dõi tiến độ trực quan.
-2. **Nhận giao dịch chuyển khoản đa nền tảng**:
-   - **Tích hợp sẵn bộ bóc tách tin nhắn ngân hàng Việt Nam** (VCB, Techcombank, MB, MoMo...) + chống trùng giao dịch.
-   - **Trên iPhone (iOS)**: Hỗ trợ sẵn Deep Link `smartfund://record?bank=VCB&text=[Nội_dung_SMS]` để nối với **Apple Shortcuts (Phím tắt)** tự động chạy khi có SMS/Email biến động số dư hoặc chụp biên lai.
-   - **Trên Android**: Có sẵn file `android-native-reference/BankNotificationBridge.kt` để gắn `NotificationListenerService` khi build bản Android Native (`npx expo prebuild`).
-   - **Nút Giả lập / Dán tin CK (⚡)** ngay trên thanh tiêu đề để test nhanh toàn bộ luồng.
-3. **Bản đồ chi tiêu tương tác (OpenStreetMap + Leaflet)**: Miễn phí 100%, không cần API Key, hiện ghim màu kèm số tiền (`-45k`, `-120k`), lọc theo quỹ, ghi nhớ quán quen theo bán kính GPS 50m và nút gỡ vị trí cho giao dịch online.
-4. **Trợ lý Chatbot tài chính**:
-   - Mặc định chạy **100% cục bộ** (ghi tiền mặt bằng câu nói tự nhiên, hỏi số dư & định mức chi/ngày, lọc theo khu vực bản đồ, giả lập mua sắm *"Tính thử mua 1tr"*).
-   - Hỗ trợ bật thêm **Hybrid AI** (nhập Gemini API Key trong Cài đặt — chỉ gửi tóm tắt quỹ đã ẩn danh).
-
----
-
-## Cách cài và chạy trên cả iPhone & Android (4 bước)
-
-### Bước 1: Cài Node.js trên máy tính
-- Tải và cài **Node.js (bản LTS)** tại `https://nodejs.org`.
-
-### Bước 2: Cài thư viện dự án
-Giải nén file ZIP, mở Terminal / Command Prompt vào thư mục `SmartFund-CrossPlatform` rồi chạy:
-```bash
-npm install
-```
-
-### Bước 3: Khởi động dự án
-```bash
-npx expo start
-```
-Màn hình Terminal sẽ hiện một **mã QR**.
-
-### Bước 4: Mở ngay trên điện thoại thật (cả iPhone và Android)
-- **Trên iPhone:** Tải ứng dụng **Expo Go** miễn phí trên App Store → mở ứng dụng **Camera** mặc định của iPhone quét mã QR trên màn hình máy tính → chạm mở bằng Expo Go.
-- **Trên Android:** Tải ứng dụng **Expo Go** trên Google Play → mở Expo Go → bấm **Scan QR code** để quét.
-*(Lưu ý: Máy tính và điện thoại cần dùng chung một mạng Wi-Fi; nếu khác mạng, chạy `npx expo start --tunnel`.)*
-
----
-
-## Cách đóng gói thành file cài đặt độc lập (.ipa / .apk) sau này
-Khi muốn cài thẳng app không cần Expo Go, dùng dịch vụ miễn phí **Expo EAS Build** (build được cả iOS trên cloud mà không cần MacBook):
-```bash
-npm install -g eas-cli
+💰 SmartFund — Quản Lý Chi Tiêu Thông Minh Đa Nền TảngỨng dụng theo dõi tài chính cá nhân theo kiến trúc Local-First (Bảo mật 100% trên thiết bị), tự động ghi nhận biến động số dư ngân hàng, bản đồ chi tiêu trực quan và Trợ lý AI tài chính.📑 Mục lụcGiới thiệu & Bài toán thực tếTính năng nổi bậtCơ chế đồng bộ giao dịch trên iOS & AndroidKiến trúc hệ thống & Công nghệ sử dụngCấu trúc thư mục dự ánHướng dẫn cài đặt & Chạy thử với Expo GoCấu hình tự động hóa (Apple Shortcuts & Android Native)Đóng gói thành ứng dụng độc lập (APK / IPA)Xử lý các lỗi thường gặpLộ trình phát triển (Roadmap)Quyền riêng tư & Giấy phép🎯 Giới thiệu & Bài toán thực tếPhần lớn người dùng bỏ cuộc với các ứng dụng quản lý chi tiêu sau 1–2 tuần vì hai rào cản lớn:Thao tác nhập liệu thủ công nhàm chán: Phải mở app gõ lại từng cốc cà phê, từng lần chuyển khoản.Lo ngại về bảo mật dữ liệu tài chính: Nhiều ứng dụng yêu cầu đồng bộ lịch sử giao dịch ngân hàng lên máy chủ đám mây (Cloud).SmartFund được xây dựng để giải quyết triệt để hai vấn đề trên:Tự động hóa tối đa: Tự động bóc tách số tiền, ngân hàng và nội dung chuyển khoản từ tin nhắn/thông báo, tự động trừ quỹ và phân loại 1 chạm.Local-First (Ưu tiên thiết bị): Toàn bộ số dư quỹ, lịch sử giao dịch và tọa độ bản đồ được lưu trữ trực tiếp trên bộ nhớ điện thoại. Không cần đăng ký tài khoản, không có máy chủ trung gian thu thập dữ liệu tài chính của bạn.Đa nền tảng (Cross-Platform): Sử dụng chung một mã nguồn React Native + TypeScript chạy mượt mà trên cả iPhone (iOS) và Android.✨ Tính năng nổi bật1. 💼 Quản lý Quỹ & Ngân sách thông minh (Smart Funds)Chia nhỏ ngân sách theo mục tiêu: Tạo, chỉnh sửa và xóa các quỹ chi tiêu (ví dụ: Ăn uống, Đi lại & Xăng xe, Hóa đơn & Nhà ở, Mua sắm, Tiết kiệm).Cảnh báo vượt ngưỡng chủ động: Thiết lập hạn mức hàng tháng và tỷ lệ cảnh báo (%) cho từng quỹ. Thanh tiến độ tự động đổi màu trực quan (Xanh → Cam → Đỏ) khi sắp chạm trần chi tiêu.Phân loại 1 chạm & Tự học quy tắc:Giao dịch mới chưa rõ danh mục sẽ xuất hiện ở khay Chờ phân loại 1 chạm ngay màn hình Tổng quan.Hệ thống tự ghi nhớ quy tắc theo tên người nhận / từ khóa nội dung và tọa độ quán quen (bán kính 50m) để các lần sau tự động trừ đúng quỹ mà không cần hỏi lại.2. ⚡ Tự động bóc tách biến động số dưBộ phân tích Regex thông minh (bankParser.ts) hỗ trợ nhiều định dạng tin nhắn biến động số dư phổ biến tại Việt Nam (VCB, Techcombank, MB, ACB, TPBank, VPBank, BIDV, VietinBank...).Tự động nhận diện: Số tiền chi/thu, Tên ngân hàng, Nội dung giao dịch, và Thời gian.Tích hợp sẵn Nút Giả lập / Dán tin nhắn (⚡) ở góc trên bên phải giúp test nhanh toàn bộ luồng bóc tách, trừ quỹ và gắn bản đồ bất cứ lúc nào.3. 🗺️ Bản đồ chi tiêu tương tác (Spending Map)Sử dụng OpenStreetMap + Leaflet chạy trong WebView — miễn phí 100%, không yêu cầu thẻ tín dụng hay Google Maps API Key.Hiển thị trực quan các ghim giá tiền (-45k, -120k, -65k) tô màu đồng bộ theo từng Quỹ.Hỗ trợ lọc ghim theo từng quỹ, xem chi tiết giao dịch khi chạm vào ghim, lưu Quán quen hoặc bấm Không gắn vị trí đối với các giao dịch mua sắm online / chuyển khoản từ xa.4. 🤖 Trợ lý AI Tài chính (Local NLP & Hybrid AI)Chế độ Cục bộ (100% Offline, miễn phí):Ghi chi tiêu tiền mặt qua chat: Ví dụ "Vừa gửi xe 10k tiền mặt", "Ăn phở 55k" → tự động trừ quỹ tương ứng.Tra cứu nhanh: Hỏi "Ăn uống còn bao nhiêu?", "Tổng kết tháng này", "Định mức chi mỗi ngày còn lại".Giả lập mua sắm (What-if Simulation): Nhắn "Tính thử mua áo 350k quỹ mua sắm" để AI tính toán số dư còn lại và đánh giá mức độ an toàn trước khi xuống tiền.Tra cứu theo bản đồ: Hỏi các khoản chi gần khu vực cụ thể.Chế độ Hybrid AI (Tùy chọn): Cho phép người dùng tự nhập Gemini API Key trong phần Cài đặt để mở rộng khả năng phân tích thói quen chi tiêu và tư vấn tài chính nâng cao.🔄 Cơ chế đồng bộ giao dịch trên iOS & AndroidDo chính sách bảo mật của hai hệ điều hành khác nhau, SmartFund triển khai hai cơ chế tối ưu riêng biệt:Nền tảngCơ chế nhận giao dịchCách thức hoạt độngYêu cầuiPhone (iOS)Deep Link + Apple ShortcutsTự động kích hoạt khi có SMS/Email ngân hàng → gọi đường link smartfund://record?bank=VCB&text=... để đẩy dữ liệu vào app.Cài đặt 1 lần trong app Phím tắt (Shortcuts) có sẵn trên iPhone.AndroidNotificationListenerServiceLắng nghe trực tiếp thông báo đẩy từ ứng dụng ngân hàng (OTT) ngay cả khi app đang đóng.Dùng file mẫu BankNotificationBridge.kt khi build bản Native (expo prebuild / EAS Build).Cả 2 hệ điều hànhDán tin nhắn / Giả lập (⚡)Dán trực tiếp nội dung SMS/biên lai hoặc chạy mẫu có sẵn ngay trong ứng dụng.Hoạt động ngay lập tức trên Expo Go.🏗️ Kiến trúc hệ thống & Công nghệ sử dụngFramework: React Native + Expo (SDK 58)Ngôn ngữ: TypeScriptQuản lý trạng thái (State Management): React Context API (SmartFundContext.tsx)Lưu trữ cục bộ (Local Storage): @react-native-async-storage/async-storageBản đồ & Định vị: expo-location + react-native-webview (nhúng LeafletJS & bản đồ OpenStreetMap)Điều hướng & Deep Linking: expo-linking (xử lý scheme smartfund://)Thông báo cục bộ: expo-notifications📂 Cấu trúc thư mục dự ánSmartFund-CrossPlatform/
+├── App.tsx                             # Điểm khởi chạy chính, điều hướng các Tab và lắng nghe Deep Link
+├── app.json                            # Cấu hình Expo, scheme "smartfund", quyền GPS/Thông báo
+├── package.json                        # Danh sách thư viện và scripts
+├── tsconfig.json                       # Cấu hình TypeScript
+├── android-native-reference/
+│   └── BankNotificationBridge.kt       # Mã mẫu Kotlin cho NotificationListenerService trên Android
+└── src/
+    ├── components/
+    │   ├── AppModals.tsx               # Các hộp thoại: Thêm/Sửa quỹ, Giả lập tin CK, Cài đặt AI/Quyền
+    │   └── FundCard.tsx                # Thẻ hiển thị trạng thái và thanh tiến độ từng quỹ
+    ├── context/
+    │   └── SmartFundContext.tsx        # Kho dữ liệu trung tâm, logic trừ quỹ, tự học quán quen
+    ├── screens/
+    │   ├── OverviewScreen.tsx          # Màn hình Tổng quan & Khay chờ phân loại 1 chạm
+    │   ├── FundsScreen.tsx             # Màn hình Quản lý danh sách Quỹ
+    │   ├── HistoryScreen.tsx           # Màn hình Lịch sử giao dịch & Bộ lọc
+    │   ├── SpendingMapScreen.tsx       # Màn hình Bản đồ chi tiêu OpenStreetMap + Leaflet
+    │   └── ChatbotScreen.tsx           # Màn hình Trợ lý AI Tài chính
+    ├── services/
+    │   ├── bankParser.ts               # Bộ tách số tiền, ngân hàng, nội dung bằng Regex
+    │   ├── chatbotEngine.ts            # Xử lý ngôn ngữ tự nhiên cục bộ & tích hợp Hybrid Gemini AI
+    │   ├── locationService.ts          # Lấy tọa độ GPS và tính khoảng cách (Haversine 50m)
+    │   ├── notificationService.ts      # Gửi thông báo cảnh báo vượt ngưỡng quỹ
+    │   └── storage.ts                  # Đọc/ghi dữ liệu bền vững vào bộ nhớ thiết bị
+    ├── theme/
+    │   └── colors.ts                   # Bảng màu giao diện (Emerald / Mint)
+    ├── types/
+    │   └── models.ts                   # Định nghĩa kiểu dữ liệu (Fund, Transaction, Rule, ChatMessage)
+    └── utils/
+        └── format.ts                   # Định dạng tiền tệ VNĐ, ngày giờ
+🚀 Hướng dẫn cài đặt & Chạy thử với Expo GoYêu cầu trước khi bắt đầuMáy tính Windows hoặc macOS đã cài đặt Node.js (bản LTS) tại nodejs.org.Điện thoại iPhone hoặc Android đã cài ứng dụng Expo Go miễn phí từ App Store / Google Play.Tài khoản Expo miễn phí (đăng ký tại expo.dev/signup).Các bước thực hiệnTải mã nguồn về máy:git clone https://github.com/<TEN_TAI_KHOAN>/smartfund-app.git
+cd smartfund-app
+Cài đặt thư viện:npm install
+Đăng nhập tài khoản Expo trên máy tính (bắt buộc với Expo SDK 58):npx expo login
+(Đăng nhập cùng một tài khoản này trên ứng dụng Expo Go ở điện thoại của bạn.)Khởi chạy máy chủ dự án:npx expo start -c
+Lưu ý: Nếu máy tính và điện thoại không chung mạng Wi-Fi (ví dụ điện thoại dùng 4G/5G hoặc mạng công ty chặn kết nối nội bộ), hãy chạy chế độ tunnel:npx expo start -c --tunnel
+Mở ứng dụng trên điện thoại:iPhone: Mở Camera mặc định → quét mã QR trên màn hình máy tính → chạm thông báo mở trong Expo Go.Android: Mở ứng dụng Expo Go → chọn Scan QR code → quét mã QR.⚙️ Cấu hình tự động hóa (Apple Shortcuts & Android Native)Trên iPhone (Apple Shortcuts)Mở ứng dụng Phím tắt (Shortcuts) → chọn tab Tự động hóa (Automation) → bấm dấu +.Chọn Tin nhắn (Message) → nhập tên người gửi (ví dụ: Vietcombank, Techcombank, MBBank) hoặc từ khóa chứa VND / SD: → chọn Chạy ngay lập tức (Run Immediately).Thêm tác vụ Mã hóa URL (URL Encode) với đầu vào là Nội dung tin nhắn (Shortcut Input).Thêm tác vụ Mở URL (Open URLs) với đường dẫn:smartfund://record?bank=VCB&text=[Văn bản đã mã hóa URL]
+Bấm Xong. Từ nay mỗi khi có biến động số dư, iPhone sẽ tự động chuyển nội dung sang SmartFund để bóc tách và trừ quỹ.Trên Android (Native Notification Listener)Mã nguồn tham khảo nằm tại android-native-reference/BankNotificationBridge.kt.Khi chuyển sang bản build Native (npx expo prebuild --platform android), đăng ký dịch vụ NotificationListenerService trong AndroidManifest.xml và cấp quyền Truy cập thông báo (Notification Access) cho SmartFund trong phần Cài đặt Android.📦 Đóng gói thành ứng dụng độc lập (APK / IPA)Bạn có thể đóng gói ứng dụng bằng dịch vụ đám mây Expo EAS Build (không cần cài Android Studio hay Xcode):Cài đặt EAS CLI và đăng nhập:npm install -g eas-cli
 eas login
+Tạo file eas.json ở thư mục gốc dự án để xuất file .apk cài trực tiếp cho Android:{
+  "cli": { "version": ">= 10.0.0" },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" }
+    },
+    "production": {}
+  }
+}
+Chạy lệnh đóng gói:# Xuất file .apk cài trực tiếp cho Android
 eas build -p android --profile preview
+
+# Xuất file .ipa cho iOS (yêu cầu tài khoản Apple Developer)
 eas build -p ios --profile preview
-```
+🛠️ Xử lý các lỗi thường gặpLỗi gặp phảiNguyên nhânCách khắc phục nhanhThe request timed outĐiện thoại và máy tính khác mạng (ví dụ dùng 5G) hoặc bị tường lửa chặn.Kết nối chung 1 Wi-Fi hoặc chạy npx expo start -c --tunnel.Project is incompatible with this version of Expo GoLệch phiên bản SDK giữa mã nguồn và app Expo Go trên điện thoại.Chạy npx expo install expo@^58.0.0 rồi chạy npx expo install --fix.You need to be signed in to Expo Go and Expo CLIChưa đăng nhập cùng 1 tài khoản Expo trên máy tính và điện thoại.Chạy npx expo login trên máy tính và đăng nhập cùng tài khoản đó trên app Expo Go.npm error code ECONNRESETRớt kết nối mạng khi tải gói từ máy chủ npm.Tắt VPN, đổi mạng ổn định hơn (hoặc phát 4G/5G) rồi chạy lại npm install.🗺️ Lộ trình phát triển (Roadmap)[x] Quản lý quỹ, hạn mức, cảnh báo vượt ngưỡng & phân loại 1 chạm[x] Bộ bóc tách tin nhắn ngân hàng Việt Nam (Regex)[x] Bản đồ chi tiêu OpenStreetMap + Leaflet miễn phí[x] Trợ lý AI cục bộ + tùy chọn Hybrid Gemini AI[ ] Xuất/Nhập sao lưu dữ liệu mã hóa (JSON / CSV / Excel)[ ] Biểu đồ thống kê xu hướng chi tiêu theo tuần/tháng/năm[ ] Widget màn hình chính hiển thị nhanh số dư các quỹ quan trọng[ ] Hỗ trợ đa tiền tệ và tự động quy đổi tỷ giá🔒 Quyền riêng tư & Giấy phépQuyền riêng tư: SmartFund hoạt động theo nguyên tắc Local-First. Mọi dữ liệu tài chính chỉ nằm trên thiết bị của bạn. Ứng dụng chỉ gửi truy vấn ra ngoài khi bạn chủ động nhập Gemini API Key để dùng tính năng Hybrid AI.Giấy phép: Dự án được phát hành theo giấy phép MIT License. Xem chi tiết tại file LICENSE.
