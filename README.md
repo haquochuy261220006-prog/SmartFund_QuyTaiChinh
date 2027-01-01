@@ -148,4 +148,4 @@ eas build -p android --profile preview
 
 - Dữ liệu tài chính lưu cục bộ trong `AsyncStorage`; mã nguồn không chứa API Key hay thông tin cá nhân.
 - Phát hành theo giấy phép **MIT** — xem chi tiết trong file [LICENSE](LICENSE).
-- Tác giả: **[@HaQuocAnh01](https://github.com/HaQuocAnh01)**
+- Tác giả: **[@HaQuocHuy01](https://github.com/HaQuocHuy01)**
